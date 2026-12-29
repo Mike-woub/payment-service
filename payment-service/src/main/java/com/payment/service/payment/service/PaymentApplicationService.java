@@ -67,7 +67,7 @@ public class PaymentApplicationService {
                 requestHash
         );
 
-        Payment savedPayment = paymentRepository.save(payment);
+        Payment savedPayment = paymentRepository.saveAndFlush(payment);
 
         // 3. Build the event payload.
         Map<String, Object> payload = Map.of(
